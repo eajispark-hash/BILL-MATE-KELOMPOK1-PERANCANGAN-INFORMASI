@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#003C40" />
+  <title>BILL MATE — Patungan Jadi Lebih Praktis</title>
+  <meta name="description" content="BILL MATE adalah aplikasi patungan dan split bill modern untuk menghitung tagihan sesuai pesanan, melacak pembayaran, dan mengingatkan teman dengan praktis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="desktop-backdrop" class="desktop-stage">
+    <!-- Optional crisp presenter header shown only on wide screens -->
+    <aside class="stage-info" aria-label="Informasi Aplikasi BILL MATE">
+      <div class="stage-brand">
+        <span class="stage-brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+            <rect x="6" y="13" width="12" height="22" rx="6" transform="rotate(-38 6 13)" fill="#75D9D0" />
+            <rect x="19" y="12" width="12" height="22" rx="6" transform="rotate(-38 19 12)" fill="#FFFFFF" />
+          </svg>
+        </span>
+        <div>
+          <p class="stage-brand-title">BILL MATE</p>
+          <p class="stage-brand-sub">Patungan Jadi Lebih Praktis</p>
+        </div>
+      </div>
+
+      <h1 class="stage-headline">Bagi tagihan dengan rapi, transparan, dan tepat hingga rupiah terakhir.</h1>
+      <p class="stage-desc">Prototype interaktif mobile-first untuk mencatat pesanan per orang, menghitung pajak serta biaya layanan secara proporsional, melacak status lunas, dan mengirim pengingat pembayaran.</p>
+
+      <div class="stage-features">
+        <div class="stage-feature-item">
+          <span class="stage-feature-dot"></span>
+          <span>Hitung otomatis sesuai pesanan masing-masing</span>
+        </div>
+        <div class="stage-feature-item">
+          <span class="stage-feature-dot"></span>
+          <span>Distribusi pajak &amp; service charge presisi</span>
+        </div>
+        <div class="stage-feature-item">
+          <span class="stage-feature-dot"></span>
+          <span>Lacak lunas &amp; simulasi pengingat teman</span>
+        </div>
+        <div class="stage-feature-item">
+          <span class="stage-feature-dot"></span>
+          <span>Data tersimpan otomatis di browser (LocalStorage)</span>
+        </div>
+      </div>
+
+      <div class="stage-controls">
+        <button type="button" class="stage-btn" id="btn-view-mode" title="Ganti tampilan bingkai ponsel atau layar penuh">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+          <span id="view-mode-label">Mode Layar Penuh</span>
+        </button>
+        <button type="button" class="stage-btn stage-btn-ghost" id="btn-quick-home" title="Langsung menuju Beranda Demo">
+          <span>Buka Demo Beranda</span>
+        </button>
+      </div>
+
+      <div class="stage-credit">
+        <p class="stage-credit-label">Kelompok 1 &middot; Perancangan Interaksi</p>
+        <p class="stage-credit-names">Nadiva Junika &middot; Fatimah Kayyis &middot; Rizky Adhittya &middot; M. Gherell &middot; Abiyyu Sadid</p>
+      </div>
+    </aside>
+
+    <!-- Main mobile-first application shell -->
+    <main class="app-shell" id="app-shell" aria-live="polite">
+      <div id="screen-root" class="screen-root"></div>
+      <div id="bottom-nav-root" class="bottom-nav-root"></div>
+      <div id="overlay-root" class="overlay-root"></div>
+      <div id="toast-root" class="toast-root" role="status" aria-live="assertive"></div>
+    </main>
+  </div>
+
+  <!-- Ordered classic scripts so index.html works seamlessly via file:// without CORS errors -->
+  <script src="./js/icons.js"></script>
+  <script src="./js/calc.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/components.js"></script>
+  <script src="./js/screens/auth.js"></script>
+  <script src="./js/screens/home.js"></script>
+  <script src="./js/screens/create.js"></script>
+  <script src="./js/screens/payer.js"></script>
+  <script src="./js/screens/items.js"></script>
+  <script src="./js/screens/split.js"></script>
+  <script src="./js/screens/tracking.js"></script>
+  <script src="./js/screens/history.js"></script>
+  <script src="./js/screens/notifications.js"></script>
+  <script src="./js/screens/profile.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

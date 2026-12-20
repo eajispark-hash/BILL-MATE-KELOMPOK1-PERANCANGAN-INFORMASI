@@ -1,0 +1,82 @@
+/* ==========================================================================
+   BILL MATE Design System Tokens
+   ========================================================================== */
+
+:root {
+  /* Brand Palette */
+  --deep-teal: #003C40;
+  --deep-teal-hover: #002F32;
+  --primary-teal: #006B70;
+  --primary-teal-hover: #00575B;
+  --accent-mint: #75D9D0;
+  --mint-soft: #E5F6F4;
+  --mint-border: #C3E6E2;
+
+  /* Surfaces & Neutrals */
+  --bg: #F3FAF9;
+  --surface: #FFFFFF;
+  --surface-subtle: #F7FCFB;
+  --surface-muted: #ECF4F3;
+  --border: #DCE9E8;
+  --border-strong: #C2D7D5;
+
+  /* Typography Colors */
+  --text-dark: #153638;
+  --text-body: #355658;
+  --text-muted: #648284;
+  --text-subtle: #88A2A4;
+  --text-on-dark: #FFFFFF;
+  --text-on-dark-muted: rgba(255, 255, 255, 0.78);
+
+  /* Semantic Status Colors */
+  --success: #35B98A;
+  --success-bg: #E6F7F0;
+  --success-text: #1B7D5A;
+  --warning: #F2B65D;
+  --warning-bg: #FEF5E6;
+  --warning-text: #9C6818;
+  --error: #E87979;
+  --error-bg: #FCECEC;
+  --error-text: #A83E3E;
+  --info-bg: #E6F4F5;
+  --info-text: #005C60;
+
+  /* Typography */
+  --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Spacing Scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-sheet: 24px;
+  --radius-pill: 999px;
+
+  /* Elevation (subtle, crisp, fintech) */
+  --shadow-xs: 0 1px 2px rgba(0, 60, 64, 0.05);
+  --shadow-sm: 0 2px 8px rgba(0, 60, 64, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 60, 64, 0.10);
+  --shadow-lg: 0 18px 44px rgba(0, 32, 34, 0.22);
+  --shadow-nav: 0 -4px 20px rgba(0, 60, 64, 0.07);
+
+  /* Layout */
+  --nav-height: 70px;
+  --header-height: 58px;
+  --app-max-width: 430px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+}
