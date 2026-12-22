@@ -9,6 +9,7 @@
   var showPassword = false;
   var showConfirmPassword = false;
   var splashTimer = null;
+  var prefillEmail = '';
 
   var SLIDES = [
     {
@@ -200,6 +201,39 @@
   /* ------------------------------------------------------------------------
      C. Authentication (Login / Register)
      ------------------------------------------------------------------------ */
+  /* Simulasi lokal: tidak ada email verifikasi */
+  function openForgotSheet() {
+    var field = function (id, label, type, value) {
+      return '<div class="field"><label class="field-label" for="' + id + '">' + label + '</label>' +
+        '<input class="input" id="' + id + '" type="' + type + '" value="' + BM.escapeHTML(value || '') + '" /></div>';
+    };
+    var typed = document.getElementById('auth-email').value.trim();
+    BM.openSheet({
+      title: 'Atur Ulang Kata Sandi',
+      body: '<div class="stack">' +
+        field('fp-email', 'Email terdaftar', 'email', typed) +
+        field('fp-password', 'Kata sandi baru', 'password') +
+        field('fp-confirm', 'Ulangi kata sandi baru', 'password') +
+        '</div>',
+      footer: '<button type="button" class="btn btn--primary flex-1" id="fp-save">Simpan Kata Sandi</button>',
+      onMount: function () {
+        document.getElementById('fp-save').addEventListener('click', function () {
+          var email = document.getElementById('fp-email').value.trim().toLowerCase();
+          var password = document.getElementById('fp-password').value;
+          var account = BM.store.get().registeredAccounts.find(function (a) { return a.email.toLowerCase() === email; });
+          if (!account) return BM.toast('Email belum terdaftar.', 'error');
+          if (password.length < 6) return BM.toast('Kata sandi minimal 6 karakter.', 'error');
+          if (password !== document.getElementById('fp-confirm').value) return BM.toast('Konfirmasi kata sandi tidak cocok.', 'error');
+          account.password = password;
+          prefillEmail = email;
+          BM.closeOverlay();
+          BM.store.save();
+          BM.toast('Kata sandi diperbarui. Silakan masuk.', 'success');
+        });
+      }
+    });
+  }
+
   BM.screens.auth = {
     render: function () {
       var isLogin = authMode === 'login';
@@ -243,7 +277,7 @@
                 '<label class="field-label" for="auth-email">Email</label>' +
                 '<div class="input-wrap">' +
                   '<span class="input-icon">' + BM.icon('mail', 17, 2) + '</span>' +
-                  '<input class="input input--icon-left" id="auth-email" type="email" placeholder="nama@email.com" autocomplete="' + (isLogin ? 'off' : 'email') + '" />' +
+                  '<input class="input input--icon-left" id="auth-email" type="email" placeholder="nama@email.com" value="' + (isLogin ? BM.escapeHTML(prefillEmail) : '') + '" autocomplete="' + (isLogin ? 'off' : 'email') + '" />' +
                 '</div>' +
                 '<span class="field-error" id="err-email" hidden></span>' +
               '</div>' +
@@ -271,8 +305,11 @@
                     '<span class="field-error" id="err-confirm" hidden></span>' +
                   '</div>'
                 : '') +
+              (isLogin
+                ? '<button type="button" class="btn--ghost" id="forgot-pw" style="align-self:flex-end">Lupa Kata Sandi?</button>'
+                : '') +
               '<button type="submit" class="btn btn--primary btn--block mt-2" id="auth-submit">' +
-                '<span>' + (isLogin ? 'Masuk ke BILL MATE' : 'Daftar & Mulai') + '</span>' +
+                '<span>' + (isLogin ? 'Masuk ke BILL MATE' : 'Daftar') + '</span>' +
                 BM.icon('arrowRight', 18, 2.2) +
               '</button>' +
             '</form>' +
@@ -292,6 +329,9 @@
           BM.render();
         });
       });
+
+      var forgot = document.getElementById('forgot-pw');
+      if (forgot) forgot.addEventListener('click', openForgotSheet);
 
       var togglePw = document.getElementById('toggle-pw');
       if (togglePw) {
@@ -384,17 +424,25 @@
             color: '#003C40'
           };
           st.registeredAccounts.push(Object.assign({}, newUser, { password: password }));
-          BM.store.switchAccount(newUser);
-          st.isAuthenticated = true;
-          st.hasSeenOnboarding = true;
-          BM.store.addNotification({
+          var data = BM.createAccountData();
+          data.notifications.push({
+            id: BM.uid('n'),
             type: 'group',
             title: 'Selamat Datang di BILL MATE',
             message: 'Akun Anda berhasil dibuat. Yuk mulai buat patungan pertama bersama teman.',
-            billId: null
+            billId: null,
+            read: false,
+            createdAt: new Date().toISOString()
           });
-          BM.toast('Akun berhasil dibuat. Halo, ' + name.split(' ')[0] + '!', 'success');
-          BM.navigate('home', { replace: true });
+          st.accountData[newUser.id] = data;
+          st.hasSeenOnboarding = true;
+          authMode = 'login';
+          prefillEmail = email;
+          showPassword = false;
+          showConfirmPassword = false;
+          BM.store.save();
+          BM.render();
+          BM.toast('Akun berhasil dibuat. Silakan masuk.', 'success');
           return;
         }
 
@@ -424,6 +472,7 @@
           color: account.color || '#003C40'
         });
         storeState.isAuthenticated = true;
+        prefillEmail = '';
         storeState.hasSeenOnboarding = true;
         BM.store.save();
         BM.toast('Berhasil masuk sebagai ' + account.name.split(' ')[0], 'success');

@@ -2739,3 +2739,10 @@ body {
     flex-basis: 100%;
   }
 }
+
+/* Pembaruan di halaman yang sama tanpa kedip */
+.screen-root.is-static .screen { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .screen { animation: none; }
+}

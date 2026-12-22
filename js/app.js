@@ -10,6 +10,8 @@
   var currentParam = null;
   var BOTTOM_NAV_ROUTES = ['home', 'history', 'notifications', 'profile'];
   var renderScheduled = false;
+  var renderedRoute = null;
+  var ROUTE_KEY = 'billmate_last_route';
 
   function parseRoute(routeStr) {
     var parts = String(routeStr || 'home').split(':');
@@ -46,7 +48,14 @@
     var scrollTop = prevScroll ? prevScroll.scrollTop : 0;
 
     var screen = BM.screens[currentRoute] || BM.screens.home;
+    // Animasi masuk hanya saat pindah halaman, bukan saat data diperbarui
+    var routeId = currentRoute + ':' + (currentParam || '');
+    screenRoot.classList.toggle('is-static', routeId === renderedRoute);
+    renderedRoute = routeId;
     screenRoot.innerHTML = screen.render(currentParam);
+    try {
+      if (currentRoute !== 'splash') window.sessionStorage.setItem(ROUTE_KEY, currentRoute);
+    } catch (e) { /* mode privat */ }
 
     var showNav = BOTTOM_NAV_ROUTES.indexOf(currentRoute) >= 0;
     navRoot.innerHTML = showNav ? BM.ui.bottomNav(currentRoute) : '';
@@ -149,6 +158,14 @@
 
   function boot() {
     bindGlobalEvents();
+    // Muat ulang: lewati splash dan kembali ke halaman utama terakhir
+    try {
+      var last = window.sessionStorage.getItem(ROUTE_KEY);
+      if (last) {
+        if (!BM.store.get().isAuthenticated) currentRoute = 'auth';
+        else currentRoute = BOTTOM_NAV_ROUTES.indexOf(last) >= 0 ? last : 'home';
+      }
+    } catch (e) { /* mode privat */ }
     BM.render();
   }
 

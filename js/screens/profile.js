@@ -170,6 +170,14 @@
                 return;
               }
               var st = BM.store.get();
+              email = email.toLowerCase();
+              var taken = st.registeredAccounts.some(function (a) {
+                return a.id !== st.user.id && a.email.toLowerCase() === email;
+              });
+              if (taken) {
+                BM.toast('Email sudah dipakai akun lain.', 'error');
+                return;
+              }
               st.user.name = name;
               st.user.username = document.getElementById('ep-user').value.trim().replace(/[^a-zA-Z0-9._]/g, '') || 'pengguna';
               st.user.email = email;
