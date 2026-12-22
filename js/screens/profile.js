@@ -174,6 +174,13 @@
               st.user.username = document.getElementById('ep-user').value.trim().replace(/[^a-zA-Z0-9._]/g, '') || 'pengguna';
               st.user.email = email;
               st.user.phone = document.getElementById('ep-phone').value.trim();
+              st.registeredAccounts.forEach(function (a) {
+                if (a.id !== st.user.id) return;
+                a.name = st.user.name;
+                a.username = st.user.username;
+                a.email = st.user.email;
+                a.phone = st.user.phone;
+              });
               BM.store.save();
               BM.closeOverlay();
               BM.toast('Profil berhasil diperbarui', 'success');
@@ -310,8 +317,8 @@
               '</div>' +
 
               '<div class="divider"></div>' +
-              '<button type="button" class="btn btn--danger btn--sm" id="set-reset-demo">' +
-                BM.icon('refresh', 15, 2) + '<span>Reset Data Demo Awal</span>' +
+              '<button type="button" class="btn btn--danger btn--sm" id="set-clear-data">' +
+                BM.icon('refresh', 15, 2) + '<span>Hapus Semua Data Akun Ini</span>' +
               '</button>' +
             '</div>',
           footer:
@@ -345,15 +352,15 @@
               BM.render();
             });
 
-            document.getElementById('set-reset-demo').addEventListener('click', function () {
+            document.getElementById('set-clear-data').addEventListener('click', function () {
               BM.confirmDialog({
                 variant: 'danger',
-                title: 'Reset Data Demo?',
-                message: 'Semua transaksi tambahan Anda akan diganti kembali dengan data contoh awal Kelompok 1.',
-                confirmText: 'Ya, Reset',
+                title: 'Hapus Semua Data?',
+                message: 'Semua patungan, teman, notifikasi, dan metode pembayaran di akun ini akan dihapus.',
+                confirmText: 'Ya, Hapus',
                 onConfirm: function () {
-                  BM.store.resetDemo();
-                  BM.toast('Data demo telah dikembalikan', 'success');
+                  BM.store.clearAccountData();
+                  BM.toast('Data akun telah dihapus', 'success');
                   BM.render();
                 }
               });

@@ -6,8 +6,9 @@
 (function (BM) {
   'use strict';
 
-  var STORAGE_KEY = 'billmate_state_v2';
-  var LEGACY_KEY = 'billmate_state_v1';
+  var STORAGE_KEY = 'billmate_state_v3';
+  var LEGACY_KEYS = ['billmate_state_v2', 'billmate_state_v1'];
+  var DATA_KEYS = ['friends', 'bills', 'notifications', 'paymentMethods', 'settings'];
 
   function normalizeBill(bill) {
     if (!bill) return bill;
@@ -35,19 +36,21 @@
           return parsed;
         }
       }
-      // Migrate older v1 data cleanly if present
-      var legacy = window.localStorage.getItem(LEGACY_KEY);
-      if (legacy) {
-        var oldParsed = JSON.parse(legacy);
-        if (oldParsed && Array.isArray(oldParsed.bills) && oldParsed.user) {
-          oldParsed.bills.forEach(normalizeBill);
-          return oldParsed;
-        }
+      // Versi lama mencampur data semua akun dengan data contoh:
+      // hanya akun yang didaftarkan sendiri yang dipindahkan.
+      for (var i = 0; i < LEGACY_KEYS.length; i++) {
+        var legacy = window.localStorage.getItem(LEGACY_KEYS[i]);
+        if (!legacy) continue;
+        var old = JSON.parse(legacy);
+        var fresh = BM.createInitialState();
+        fresh.hasSeenOnboarding = Boolean(old.hasSeenOnboarding);
+        fresh.registeredAccounts = (old.registeredAccounts || []).filter(function (a) { return a.id !== 'u_adel'; });
+        return fresh;
       }
     } catch (e) {
-      // Fall back to seed data
+      // Mulai dari keadaan kosong
     }
-    return BM.createSeedData();
+    return BM.createInitialState();
   }
 
   var state = loadState();
@@ -81,12 +84,21 @@
     save: function (reason) {
       emit(reason || 'save');
     },
-    resetDemo: function () {
-      var keepAuth = state.isAuthenticated;
-      var keepOnboard = state.hasSeenOnboarding;
-      state = BM.createSeedData();
-      state.isAuthenticated = keepAuth;
-      state.hasSeenOnboarding = keepOnboard;
+    /** Simpan data akun sebelumnya, lalu muat data milik akun yang masuk */
+    switchAccount: function (user) {
+      if (state.user.id) {
+        var current = {};
+        DATA_KEYS.forEach(function (k) { current[k] = state[k]; });
+        state.accountData[state.user.id] = current;
+      }
+      var next = state.accountData[user.id] || BM.createAccountData();
+      DATA_KEYS.forEach(function (k) { state[k] = next[k]; });
+      state.user = user;
+      BM.draft = null;
+    },
+    clearAccountData: function () {
+      Object.assign(state, BM.createAccountData());
+      BM.draft = null;
       emit('reset');
     },
     getBill: function (billId) {

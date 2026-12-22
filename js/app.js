@@ -124,7 +124,6 @@
     // Desktop presenter controls
     var stage = document.getElementById('desktop-backdrop');
     var toggleBtn = document.getElementById('btn-view-mode');
-    var quickHomeBtn = document.getElementById('btn-quick-home');
 
     var exitBtn = document.createElement('button');
     exitBtn.type = 'button';
@@ -140,16 +139,6 @@
     exitBtn.addEventListener('click', function () {
       if (stage) stage.classList.remove('is-expanded');
     });
-
-    if (quickHomeBtn) {
-      quickHomeBtn.addEventListener('click', function () {
-        var st = BM.store.get();
-        st.hasSeenOnboarding = true;
-        st.isAuthenticated = true;
-        BM.store.save('quick_home');
-        BM.navigate('home');
-      });
-    }
 
     // Reactive cross-screen synchronization (zero page reloads!)
     BM.store.subscribe(function (_state, reason) {

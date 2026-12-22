@@ -220,22 +220,13 @@
             '</div>' +
           '</div>' +
           '<div class="auth-body">' +
-            (isLogin
-              ? '<div class="demo-hint">' +
-                  '<div>' +
-                    '<strong style="display:block">Akun Demo Tersedia</strong>' +
-                    '<span>adel.zalfa@mahasiswa.ac.id</span>' +
-                  '</div>' +
-                  '<button type="button" class="btn btn--secondary btn--xs" id="fill-demo-btn">Isi Cepat</button>' +
-                '</div>'
-              : '') +
             '<form id="auth-form" class="card stack" novalidate>' +
               (!isLogin
                 ? '<div class="field">' +
                     '<label class="field-label" for="auth-name">Nama Lengkap</label>' +
                     '<div class="input-wrap">' +
                       '<span class="input-icon">' + BM.icon('user', 17, 2) + '</span>' +
-                      '<input class="input input--icon-left" id="auth-name" type="text" placeholder="Contoh: Nadiva Junika" autocomplete="name" />' +
+                      '<input class="input input--icon-left" id="auth-name" type="text" placeholder="Nama lengkap kamu" autocomplete="name" />' +
                     '</div>' +
                     '<span class="field-error" id="err-name" hidden></span>' +
                   '</div>' +
@@ -252,7 +243,7 @@
                 '<label class="field-label" for="auth-email">Email</label>' +
                 '<div class="input-wrap">' +
                   '<span class="input-icon">' + BM.icon('mail', 17, 2) + '</span>' +
-                  '<input class="input input--icon-left" id="auth-email" type="email" placeholder="nama@email.com" value="' + (isLogin ? 'adel.zalfa@mahasiswa.ac.id' : '') + '" autocomplete="email" />' +
+                  '<input class="input input--icon-left" id="auth-email" type="email" placeholder="nama@email.com" autocomplete="' + (isLogin ? 'off' : 'email') + '" />' +
                 '</div>' +
                 '<span class="field-error" id="err-email" hidden></span>' +
               '</div>' +
@@ -260,7 +251,7 @@
                 '<label class="field-label" for="auth-password">Kata Sandi</label>' +
                 '<div class="input-wrap">' +
                   '<span class="input-icon">' + BM.icon('lock', 17, 2) + '</span>' +
-                  '<input class="input input--icon-left input--icon-right" id="auth-password" type="' + (showPassword ? 'text' : 'password') + '" placeholder="Minimal 6 karakter" value="' + (isLogin ? 'password123' : '') + '" autocomplete="' + (isLogin ? 'current-password' : 'new-password') + '" />' +
+                  '<input class="input input--icon-left input--icon-right" id="auth-password" type="' + (showPassword ? 'text' : 'password') + '" placeholder="Minimal 6 karakter" autocomplete="' + (isLogin ? 'current-password' : 'new-password') + '" />' +
                   '<button type="button" class="input-action" id="toggle-pw" aria-label="' + (showPassword ? 'Sembunyikan sandi' : 'Lihat sandi') + '">' +
                     BM.icon(showPassword ? 'eyeOff' : 'eye', 17, 2) +
                   '</button>' +
@@ -301,17 +292,6 @@
           BM.render();
         });
       });
-
-      var fillDemo = document.getElementById('fill-demo-btn');
-      if (fillDemo) {
-        fillDemo.addEventListener('click', function () {
-          document.getElementById('auth-email').value = 'adel.zalfa@mahasiswa.ac.id';
-          document.getElementById('auth-password').value = 'password123';
-          showErr('err-email', 'auth-email', '');
-          showErr('err-password', 'auth-password', '');
-          BM.toast('Data akun demo telah diisi', 'info');
-        });
-      }
 
       var togglePw = document.getElementById('toggle-pw');
       if (togglePw) {
@@ -404,7 +384,7 @@
             color: '#003C40'
           };
           st.registeredAccounts.push(Object.assign({}, newUser, { password: password }));
-          st.user = newUser;
+          BM.store.switchAccount(newUser);
           st.isAuthenticated = true;
           st.hasSeenOnboarding = true;
           BM.store.addNotification({
@@ -428,21 +408,21 @@
           // Friendly prototype fallback: check if email matches registered account with wrong password
           var emailMatch = storeState.registeredAccounts.some(function (a) { return a.email.toLowerCase() === email; });
           if (emailMatch) {
-            showErr('err-password', 'auth-password', 'Kata sandi tidak sesuai. Demo: password123');
+            showErr('err-password', 'auth-password', 'Kata sandi tidak sesuai.');
             return;
           }
-          showErr('err-email', 'auth-email', 'Akun belum terdaftar. Gunakan Isi Cepat atau tab Daftar.');
+          showErr('err-email', 'auth-email', 'Akun belum terdaftar. Silakan buka tab Daftar.');
           return;
         }
 
-        storeState.user = {
+        BM.store.switchAccount({
           id: account.id,
           name: account.name,
           username: account.username,
           email: account.email,
           phone: account.phone,
           color: account.color || '#003C40'
-        };
+        });
         storeState.isAuthenticated = true;
         storeState.hasSeenOnboarding = true;
         BM.store.save();
